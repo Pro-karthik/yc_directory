@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-## Getting Started
+# YC Directory
 
-First, run the development server:
+> **Hey! This is my learning project for Next.js.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+`yc_directory` is a platform where you can share your startup ideas by logging in, and also explore startup ideas shared by others. This project is built to learn and experiment with modern web technologies and best practices in Next.js.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- **Share Startup Ideas:** Log in and post your own startup ideas.
+- **Browse Ideas:** See what other people are building and get inspired.
+- **Authentication:** Secure login using GitHub (via NextAuth.js).
+- **Sanity Database:** All ideas and user data are stored and managed with Sanity.
+- **Parallel Data Fetching:** Uses Next.js's parallel fetching and Partial Pre-rendering (PPR) for fast, modern data loading.
+- **Error Monitoring:** Integrated Sentry for real-time error and bug tracking from users.
+- **Modern Next.js Features:** Implements many of the latest features from Next.js for performance and developer experience.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+- **Next.js** (App Router, PPR, parallel fetching)
+- **Sanity** (Headless CMS/database)
+- **Auth.js** (Authentication with GitHub provider)
+- **Sentry** (Error and bug monitoring)
+- **Tailwind CSS** (Styling)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project is a playground for learning, experimenting, and building something useful. Feel free to explore, contribute, or use it as inspiration for your own projects!
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project uses a `.env.local` file for sensitive configuration. Below are the variables and their purposes:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Description |
+|----------|-------------|
+| `AUTH_SECRET` | Secret key for NextAuth.js authentication. |
+| `AUTH_GITHUB_ID` | GitHub OAuth App Client ID for authentication. |
+| `AUTH_GITHUB_SECRET` | GitHub OAuth App Client Secret for authentication. |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project ID (public, used by frontend and backend). |
+| `NEXT_PUBLIC_SANITY_DATASET` | Sanity dataset name (public). |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Sanity API version (public). |
+| `SANITY_TOKEN` | Sanity API token for server-side operations (keep secret). |
+| `SENTRY_AUTH_TOKEN` | Sentry authentication token for error monitoring and reporting. |
+
+**Note:** Never commit your real secrets to public repositories. The above values are for local development and should be kept private.

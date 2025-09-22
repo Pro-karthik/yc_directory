@@ -16,10 +16,10 @@ const md = MarkdownIt()
 
 const page = async ({params}) => {
   const id  = (await params).id
-  const [postDetails,playlist] = await Promise.all([client.fetch(STARTUP_BY_ID_QUERY, { id }),client.fetch(PLAYLIST_BY_SLUG_QUERY,{slug : 'editor-picks-1'})])
+  const [postDetails,playlist] = await Promise.all([client.fetch(STARTUP_BY_ID_QUERY, { id }),client.fetch(PLAYLIST_BY_SLUG_QUERY,{slug : 'editor-picks'})])
  
 
-  const editorPosts = playlist.select
+  const editorPosts = playlist?.select
   if(!postDetails) return notFound()
   const {_createdAt,_id,author,category,description,image,pitch,title,views} = postDetails
   const parsedContent = md.render(pitch)

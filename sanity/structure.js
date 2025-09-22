@@ -3,7 +3,8 @@ export const structure = (S) =>
   S.list()
     .title('Content')
     .items([S.documentTypeListItem("author").title("Authors"),
-            S.documentTypeListItem("startup").title("Startups")
+            S.documentTypeListItem("startup").title("Startups"),
+            S.documentTypeListItem("playlist").title("Playlists"),
     ])
 
 

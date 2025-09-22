@@ -23,7 +23,8 @@ export const startup = defineType({
     }),
     defineField({
       name : "views",
-      type : 'number'
+      type : 'number',
+      initialValue:0
     }),
     defineField({
       name : "category",

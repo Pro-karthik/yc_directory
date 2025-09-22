@@ -3,6 +3,7 @@ import Image from "next/image"
 import { Eye } from "lucide-react"
 import Link from "next/link"
 import { Button } from "./ui/button"
+import { Skeleton } from "./ui/skeleton"
 
 
 const StartupCard = ({post}) => {
@@ -26,7 +27,7 @@ const StartupCard = ({post}) => {
             </Link>
          </div>
          <Link href={`/user/${author._id}`}>
-           <Image src='https://placehold.co/48x48' alt="placeholder" height={48} width={48} className="rounded-full"/>
+           <Image src={author.image} alt={author.name} height={48} width={48} className="rounded-full"/>
         </Link>
       </div>
       <Link href={`/startup/${_id}`}>
@@ -48,5 +49,17 @@ const StartupCard = ({post}) => {
     </li>
   )
 }
+
+export const StartupCardSkeleton = () => (
+  <>
+    {
+      [0,1,2,3,4,5].map(i => (
+        <li key={i}>
+          <Skeleton className='startup-card_skeleton'/>
+        </li>
+      ))
+    }
+  </>
+)
 
 export default StartupCard

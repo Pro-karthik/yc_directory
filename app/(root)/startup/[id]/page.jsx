@@ -17,8 +17,7 @@ const md = MarkdownIt()
 const page = async ({params}) => {
   const id  = (await params).id
   const [postDetails,playlist] = await Promise.all([client.fetch(STARTUP_BY_ID_QUERY, { id }),client.fetch(PLAYLIST_BY_SLUG_QUERY,{slug : 'editor-picks-1'})])
-  // const postDetails = await client.fetch(STARTUP_BY_ID_QUERY, { id })
-  // const playlist = await client.fetch(PLAYLIST_BY_SLUG_QUERY,{slug : 'editor-picks-1'})
+ 
 
   const editorPosts = playlist.select
   if(!postDetails) return notFound()

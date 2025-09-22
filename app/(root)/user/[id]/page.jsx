@@ -4,7 +4,7 @@ import UserStartups from '@/components/UserStartups'
 import { client } from '@/sanity/lib/client'
 import { AUTHOR_BY_ID_QUERY } from '@/sanity/lib/queries'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
+import { redirect } from 'next/navigation'
 import React, { Suspense } from 'react'
 
 export const experimental_ppr = true;
@@ -12,7 +12,7 @@ export const experimental_ppr = true;
 const page = async ({params}) => {
   const session = await auth()
   if(!session){
-    return notFound()
+    return redirect('/')
   }
   const id = (await params).id
   const author = await client.fetch(AUTHOR_BY_ID_QUERY,{id});
